@@ -44,12 +44,30 @@ createGrid(16);
 */
 
 const container = document.querySelector(".container");
+const buttonChange = document.querySelector("#resize-btn");
 
-function createCanvas(squareNumberPerSide){
-    let squareSize = 960 / squareNumberPerSide ;
-    for(let i = 0; i <(squareNumberPerSide*squareNumberPerSide); i++ ){
-        container.innerHTML += `<div class="square" style="width:${squareSize}px; height:${squareSize}px;"></div>`;
-    }   
+function createCanvas(squareNumberPerSide) {
+  container.innerHTML = "";
+  let squareSize = 960 / squareNumberPerSide;
+  for (let i = 0; i < squareNumberPerSide * squareNumberPerSide; i++) {
+    container.innerHTML += `<div class="square" style="width:${squareSize}px; height:${squareSize}px;"></div>`;
+  }
 }
 
-createCanvas(50);
+container.addEventListener("mouseover", (event) => {
+  if (event.target.classList.contains("square")) {
+    event.target.style.backgroundColor = "black";
+  }
+});
+
+buttonChange.addEventListener("click", (event) => {
+  const value = prompt("how many squares per side(1-40):");
+  const returnedValue = parseInt(value, 10);
+  if (!isNaN(returnedValue) && (returnedValue > 1 || returnedValue < 40)) {
+    createCanvas(returnedValue);
+  } else {
+    console.log("you inserted a wrong value!!");
+  }
+});
+
+createCanvas(20);

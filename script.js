@@ -43,24 +43,70 @@ resizeBtn.addEventListener("click", () => {
 createGrid(16);
 */
 
+const message = document.querySelector("#message");
 const container = document.querySelector(".container");
-const buttonChange = document.querySelector("#resize-btn");
+const squareCount = document.querySelector("#squareCount");
+const colorChoice = document.querySelector("#choice");
 
+//createing the canvas
 function createCanvas(squareNumberPerSide) {
   container.innerHTML = "";
+  let html = "";
   let squareSize = 960 / squareNumberPerSide;
   for (let i = 0; i < squareNumberPerSide * squareNumberPerSide; i++) {
-    container.innerHTML += `<div class="square" style="width:${squareSize}px; height:${squareSize}px;"></div>`;
+    html += `<div class="square" style="width:${squareSize}px; height:${squareSize}px;"></div>`;
   }
+  container.innerHTML = html;
 }
 
+//changeing the square color on hoovering
 container.addEventListener("mouseover", (event) => {
   if (event.target.classList.contains("square")) {
-    event.target.style.backgroundColor = "black";
+    //try to make a better logic here next time
+    switch (colorChoice.value) {
+      case "GrayScale":
+        let nextShade;
+        let alpha;
+        let shade = Number(event.target.dataset.shade);
+        if (shade > 0) {
+          nextShade = Math.min(shade + 1, 10);
+          alpha = nextShade / 10;
+        } else {
+          //the shade variable is not created yet
+          nextShade = 1;
+        }
+        event.target.dataset.shade = nextShade;
+        event.target.style.backgroundColor = `rgb(0,0,0,${alpha} )`;
+
+        break;
+      case "RGB":
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+        event.target.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        break;
+
+      default:
+        event.target.style.backgroundColor = "black";
+
+        break;
+    }
   }
 });
 
-buttonChange.addEventListener("click", (event) => {
+//square number input handler with messages
+squareCount.addEventListener("change", (event) => {
+  const valueInput = parseInt(squareCount.value, 10);
+  if (!isNaN(valueInput) && valueInput > 0 && valueInput < 51) {
+    createCanvas(valueInput);
+    message.innerHTML = `<p class="message">Created ${valueInput} container</p>`;
+  } else {
+    message.innerHTML = `<p class="message">Wrong input retry please!!</p>`;
+  }
+});
+
+//using buttun and prompt, for the square numbers
+/*squareCount.addEventListener("click", (event) => {
   const value = prompt("how many squares per side(1-40):");
   const returnedValue = parseInt(value, 10);
   if (!isNaN(returnedValue) && (returnedValue > 1 || returnedValue < 40)) {
@@ -68,6 +114,6 @@ buttonChange.addEventListener("click", (event) => {
   } else {
     console.log("you inserted a wrong value!!");
   }
-});
+});*/
 
 createCanvas(20);

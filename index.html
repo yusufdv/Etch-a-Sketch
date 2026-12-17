@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +8,30 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
-    <button id="resize-btn">Change Grid Size</button>
-    <div class="container" ></div>
+    <div>
+        <div id="message">
+            <p>return message</p>
+        </div>
+        <div class="inputcolor">
+            <p id="message"></p>
+            <label for="squareCount">How many squares per side(1-50)</label>
+            <input type="text" id="squareCount" name="squareCount" placeholder="67...">
+        </div>
+
+        <div>
+            <label for="choice">Pick Coloring Style</label>
+            <select id="choice" name="choice">
+                <option value="Black">Black</option>
+                <option value="GrayScale">GrayScale</option>
+                <option value="RGB">RGB</option>
+            </select>
+        </div>
+
+
+    </div>
+    <div class="container"></div>
 </body>
+
 </html>

@@ -46,7 +46,9 @@ createGrid(16);
 const message = document.querySelector("#message");
 const container = document.querySelector(".container");
 const squareCount = document.querySelector("#squareCount");
-const colorChoice = document.querySelector("#choice");
+const colorChoice = document.querySelector("#coloringChoice");
+const triggerChoice = document.querySelector("#triggerChoice");
+const overLaping = document.getElementById("overLaping");
 
 //createing the canvas
 function createCanvas(squareNumberPerSide) {
@@ -59,45 +61,69 @@ function createCanvas(squareNumberPerSide) {
   container.innerHTML = html;
 }
 
-//changeing the square color on hoovering
-container.addEventListener("mouseover", (event) => {
+function draw(event) {
   if (event.target.classList.contains("square")) {
     //try to make a better logic here next time
+    let nextShade;
+    let alpha;
+    let shade;
+    shade = Number(event.target.dataset.shade);
     switch (colorChoice.value) {
       case "GrayScale":
-        let nextShade;
-        let alpha;
-        let shade = Number(event.target.dataset.shade);
-        if (shade > 0) {
-          nextShade = Math.min(shade + 1, 10);
-          alpha = nextShade / 10;
-        } else {
-          //the shade variable is not created yet
-          nextShade = 1;
+        if (
+          event.target.style.backgroundColor !== "" &&
+          !event.target.dataset.shade &&
+          !overLaping.checked
+        ) {
+          break;
         }
+        nextShade = Math.min((shade || 0) + 1, 10);
+        alpha = nextShade / 10;
         event.target.dataset.shade = nextShade;
-        event.target.style.backgroundColor = `rgb(0,0,0,${alpha} )`;
-
+        event.target.style.backgroundColor = `rgba(0, 0, 0, ${alpha})`;
         break;
+
       case "RGB":
-        const r = Math.floor(Math.random() * 256);
-        const g = Math.floor(Math.random() * 256);
-        const b = Math.floor(Math.random() * 256);
-        event.target.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        if (event.target.style.backgroundColor === "" || !overLaping.checked) {
+          const r = Math.floor(Math.random() * 256);
+          const g = Math.floor(Math.random() * 256);
+          const b = Math.floor(Math.random() * 256);
+          event.target.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        }
+        break;
+
+      case "eraser":
+        event.target.style.backgroundColor = "";
+        delete event.target.dataset.shade;
         break;
 
       default:
-        event.target.style.backgroundColor = "black";
-
+        if (event.target.style.backgroundColor === "" || !overLaping.checked) {
+          event.target.style.backgroundColor = "black";
+        }
         break;
     }
   }
+}
+
+//changeing the square color on hoovering
+container.addEventListener("mouseover", (event) => {
+  if (triggerChoice.value == "mouseover") {
+    draw(event);
+  } else {
+    if (event.buttons === 1) {
+      draw(event);
+    }
+  }
+  container.addEventListener("mousedown", (event) => {
+    draw(event);
+  });
 });
 
 //square number input handler with messages
 squareCount.addEventListener("change", (event) => {
   const valueInput = parseInt(squareCount.value, 10);
-  if (!isNaN(valueInput) && valueInput > 0 && valueInput < 51) {
+  if (!isNaN(valueInput) && valueInput > 0 && valueInput < 101) {
     createCanvas(valueInput);
     message.innerHTML = `<p class="message">Created ${valueInput} container</p>`;
   } else {

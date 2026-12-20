@@ -84,7 +84,7 @@ function draw(event) {
         break;
 
       case "RGB":
-        if (event.target.style.backgroundColor === "" || !overLaping.checked) {
+        if (event.target.style.backgroundColor === "" || overLaping.checked) {
           const r = Math.floor(Math.random() * 256);
           const g = Math.floor(Math.random() * 256);
           const b = Math.floor(Math.random() * 256);
@@ -98,7 +98,7 @@ function draw(event) {
         break;
 
       default:
-        if (event.target.style.backgroundColor === "" || !overLaping.checked) {
+        if (event.target.style.backgroundColor === "" || overLaping.checked) {
           event.target.style.backgroundColor = "black";
         }
         break;

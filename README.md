@@ -4,7 +4,7 @@ A browser-based Etch-A-Sketch drawing app built with vanilla HTML, CSS, and Java
 
 ## Features
 
-- **Resizable Grid**: Enter any grid size from `1` to `50` squares per side.
+- **Resizable Grid**: Enter any grid size from `1` to `100` squares per side.
 - **Coloring Modes**:
   - **Black**: Classic solid black drawing.
   - **GrayScale**: Progressive 10% darkening per pass using `rgba` and `data-shade`.
